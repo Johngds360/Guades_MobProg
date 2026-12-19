@@ -1,8 +1,11 @@
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
-import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_text.dart';
+import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,7 +16,22 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
+
   final PageController _pageController = PageController();
+
+  void _onTappedBar(int index) {
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,36 +46,36 @@ class _HomeScreenState extends State<HomeScreen> {
           fontFamily: 'Klavika',
         ),
       ),
+
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen()],
+        children: const <Widget>[
+          NewsFeedScreen(),
+          NotificationScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
           });
         },
       ),
+
       bottomNavigationBar: BottomNavigationBar(
-        showSelectedLabels: false, // selected item
-        showUnselectedLabels: false, // unselected item
+        currentIndex: _selectedIndex,
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
         onTap: _onTappedBar,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
         ],
-        selectedItemColor: FB_PRIMARY,
-        currentIndex: _selectedIndex,
       ),
     );
-  }
-
-  void _onTappedBar(int value) {
-    setState(() {
-      _selectedIndex = value;
-    });
-    _pageController.jumpToPage(value);
   }
 }
