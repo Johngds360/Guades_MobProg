@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -20,7 +20,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       width: ScreenUtil().screenWidth,
       child: const Column(
         children: [
-          notif.Notification(
+          notif.CustomInformation(
             name: 'Test',
             post: 'Post',
             description: 'Description',
